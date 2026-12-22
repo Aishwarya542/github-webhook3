@@ -1,10 +1,15 @@
+```groovy
 pipeline {
     agent any
 
-    stages {
+    environment {
+        PYTHON = 'C:\\Users\\Aishwarya Y\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe'
+    }
 
+    stages {
         stage('Checkout') {
             steps {
+                echo 'Checking out GitHub repository'
                 checkout scm
             }
         }
@@ -12,31 +17,33 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat 'python -m py_compile app.py'
+                bat '"%PYTHON%" --version'
+                bat '"%PYTHON%" -m py_compile app.py'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Executing automated tests'
-                bat 'python -m unittest app'
+                echo 'Testing application'
+                bat '"%PYTHON%" -m unittest discover'
             }
         }
 
         stage('Run Application') {
             steps {
-                bat 'python app.py'
+                echo 'Running application'
+                bat 'start "" "%PYTHON%" app.py'
             }
         }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully'
+            echo 'CI Pipeline completed successfully!'
         }
-
         failure {
-            echo 'CI Pipeline failed'
+            echo 'CI Pipeline failed!'
         }
     }
 }
+```
