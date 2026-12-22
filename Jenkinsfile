@@ -3,13 +3,13 @@ pipeline {
     agent any
 
     environment {
-        PYTHON = 'C:\\Users\\Aishwarya Y\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe'
+        PYTHON = 'C:\\Users\\Aishwarya Y\\AppData\\Local\\Python\\bin\\python.exe'
     }
 
     stages {
+
         stage('Checkout') {
             steps {
-                echo 'Checking out GitHub repository'
                 checkout scm
             }
         }
@@ -17,32 +17,31 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat '"%PYTHON%" --version'
                 bat '"%PYTHON%" -m py_compile app.py'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing application'
-                bat '"%PYTHON%" -m unittest discover'
+                echo 'Executing automated tests'
+                bat '"%PYTHON%" -m unittest app'
             }
         }
 
         stage('Run Application') {
             steps {
-                echo 'Running application'
-                bat 'start "" "%PYTHON%" app.py'
+                bat '"%PYTHON%" app.py'
             }
         }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo 'CI Pipeline completed successfully'
         }
+
         failure {
-            echo 'CI Pipeline failed!'
+            echo 'CI Pipeline failed'
         }
     }
 }
